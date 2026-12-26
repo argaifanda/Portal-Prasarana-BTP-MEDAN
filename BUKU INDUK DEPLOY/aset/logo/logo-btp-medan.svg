@@ -1,0 +1,55 @@
+<svg viewBox="0 0 400 344" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Logo Balai Teknik Perkeretaapian Medan">
+  <defs>
+    <linearGradient id="kuning" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ffe14d"/>
+      <stop offset="0.55" stop-color="#fbc02d"/>
+      <stop offset="1" stop-color="#f57c00"/>
+    </linearGradient>
+    <linearGradient id="biru" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#42a5f5"/>
+      <stop offset="1" stop-color="#1565c0"/>
+    </linearGradient>
+    <linearGradient id="hijau" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#66bb6a"/>
+      <stop offset="1" stop-color="#2e7d32"/>
+    </linearGradient>
+    <linearGradient id="oranye" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ef6c00"/>
+      <stop offset="0.7" stop-color="#f4511e"/>
+      <stop offset="1" stop-color="#ff8a65"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Layar/lambung hijau (paling belakang) -->
+  <path d="M96 118 C126 148 158 176 184 198
+           C154 208 112 209 80 200
+           C68 176 72 142 90 122 Z"
+        fill="url(#hijau)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Layar biru (tengah) -->
+  <path d="M132 66 C170 108 212 154 240 194
+           C198 207 146 208 110 199
+           C98 168 104 116 124 76 Z"
+        fill="url(#biru)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Layar kuning/emas (terdepan, terbesar) -->
+  <path d="M178 24
+           C236 72 306 134 346 188
+           C296 202 224 210 168 202
+           C152 172 150 108 164 58
+           C167 44 172 32 178 24 Z"
+        fill="url(#kuning)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Panah/oranye dasar -->
+  <path d="M64 214 C152 230 254 226 352 196
+           C332 226 240 246 128 240
+           C98 238 72 230 64 214 Z"
+        fill="url(#oranye)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Teks nama balai -->
+  <g font-family="Arial, 'Segoe UI', sans-serif" font-weight="800" fill="#141414" text-anchor="middle">
+    <text x="200" y="292" font-size="27" letter-spacing="0.5">BALAI TEKNIK PERKERETAAPIAN</text>
+    <text x="200" y="330" font-size="29" letter-spacing="3">MEDAN</text>
+  </g>
+</svg>

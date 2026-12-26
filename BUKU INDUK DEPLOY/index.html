@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Induk Aset Prasarana — Balai Teknik Perkeretaapian</title>
+  <meta name="description" content="Sistem Buku Induk Aset Prasarana Balai Teknik Perkeretaapian, Ditjen Perkeretaapian Kementerian Perhubungan: aset stasiun, perlintasan, jalur lintas, dan bangunan sepanjang lintas.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="aset/logo/logo-btp-medan.png">
+  <link rel="icon" type="image/svg+xml" href="aset/logo/logo-kemenhub.svg">
+  <!-- Pustaka Excel (impor/ekspor .xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ================= STRIP ATAS (gaya situs resmi) ================= -->
+  <header class="site-atas">
+    <div class="sa-kiri">
+      <span class="sa-item sa-maps"><span class="sa-ikon">📍</span><a id="stripAlamat" href="https://www.google.com/maps/search/?api=1&query=Balai+Teknik+Perkeretaapian+Kelas+I+Medan" target="_blank" rel="noopener" title="Buka lokasi BTP Kelas I Medan di Google Maps">Balai Teknik Perkeretaapian Kelas I Medan</a></span>
+      <span class="sa-item"><span class="sa-ikon">✉</span><span id="stripEmail">btpsumbagut@dephub.go.id</span></span>
+    </div>
+    <div class="sa-kanan">
+      <span class="sosial" aria-hidden="true">
+        <a class="sos" href="https://web.facebook.com/ditjenperkeretaapian" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.11 1.49-4.11 4.23v2.37H7.4V14h2.72v8h3.38z"/></svg></a>
+        <a class="sos" href="https://x.com/perkeretaapian" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L21.8 21h-6.1l-4.3-5.6L6.3 21H3.2l7-8L2.6 3h6.2l3.9 5.2L17.5 3zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5z"/></svg></a>
+        <a class="sos" href="https://www.instagram.com/ditjenperkeretaapian/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="sos" href="https://www.youtube.com/channel/UCCyE95akWVl7A_QHqO28poQ" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg></a>
+      </span>
+      <span class="pemisah-sosial" aria-hidden="true"></span>
+      <span class="bendera" title="English / Bahasa Indonesia">
+        <img src="https://flagcdn.com/w20/gb.png" width="20" alt="English" onerror="this.style.display='none'">
+        <img src="https://flagcdn.com/w20/id.png" width="20" alt="Indonesia" onerror="this.style.display='none'">
+      </span>
+      <button class="cari-lingkar" data-act="fokuscari" title="Cari aset" aria-label="Cari aset">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= NAVIGASI UTAMA ================= -->
+  <nav class="site-nav">
+    <div class="sn-kunci">
+      <img class="logo-kemenhub" src="aset/logo/logo-kemenhub.svg" alt="Kementerian Perhubungan"
+           title="Kementerian Perhubungan Republik Indonesia">
+      <span class="sn-teks">
+        <b>KEMENTERIAN PERHUBUNGAN</b>
+        <b>REPUBLIK INDONESIA</b>
+        <span>BALAI TEKNIK PERKERETAAPIAN KELAS I MEDAN</span>
+      </span>
+    </div>
+    <div class="sn-menu" id="navAtas"></div>
+  </nav>
+
+  <!-- ================= STRIP PENGUMUMAN (berita berjalan) ================= -->
+  <div class="pengumuman">
+    <span class="pg-kiri">📢 <b>Pengumuman</b></span>
+    <div class="pg-jalan" id="pgJalan" aria-label="Berita terbaru BTP Kelas I Medan"></div>
+  </div>
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="app-toolbar">
+    <div class="cari-global">
+      <input type="search" id="cariGlobal" autocomplete="off"
+             placeholder="Cari aset, lintas, KM, atau kode…"
+             aria-label="Cari seluruh aset">
+      <div class="hasil-cari" id="hasilCari" hidden></div>
+    </div>
+    <div class="header-actions">
+      <span class="sync-pill" id="syncPill"><span class="dot"></span>Memuat…</span>
+      <button class="btn btn-putih btn-kecil" data-act="cetak" title="Cetak laporan">🖨 Cetak</button>
+      <button class="btn btn-putih btn-kecil" data-act="sinkron" title="Tarik data terbaru dari Google Sheets">⟳ Sinkron</button>
+      <button class="btn btn-putih btn-kecil" data-act="pengaturan" title="Pengaturan Google Sheets &amp; bantuan">⚙ Pengaturan</button>
+    </div>
+  </div>
+
+  <!-- ================= MENU SAMPING KIRI + ISI HALAMAN ================= -->
+  <div class="layout">
+    <nav class="tabs" id="tabs" aria-label="Menu utama"></nav>
+    <main>
+      <section id="view"></section>
+    </main>
+  </div>
+
+  <footer>
+    <b>BALAI TEKNIK PERKERETAAPIAN · DITJEN PERKERETAAPIAN · KEMENTERIAN PERHUBUNGAN</b><br>
+    Buku Induk Aset Prasarana — data tersimpan di browser &amp; Google Sheets · Ekspor/Impor Microsoft Excel
+  </footer>
+
+  <!-- ================= MODAL & ELEMEN BANTUAN ================= -->
+  <div class="modal-latar" id="modalLatar">
+    <div class="modal" id="modalIsi"></div>
+  </div>
+
+  <input type="file" id="fileImpor" accept=".xlsx,.xls" hidden>
+  <datalist id="dlUmum"></datalist>
+  <div id="toast"></div>
+
+  <button class="fab-teks" data-act="edittoks" title="Edit teks &amp; berita Beranda">✏</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
